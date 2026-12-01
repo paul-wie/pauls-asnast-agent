@@ -28,4 +28,4 @@ Der Skill `kpi-report` liegt in `.github/skills/kpi-report/` (Details in dessen 
 ```
 
 ## Inception-Agenda
-Wenn der Nutzer eine Inception-Agenda verlangt, erzeuge sie sofort nach den Anweisungen in `docs/inception-planung.md` (optional mit Parametern t = Zeit in min, n = Teamanzahl).
+Der Skill `inception-agenda` liegt in `.github/skills/inception-agenda/SKILL.md`. Bei Anfrage nach einer Inception-Agenda sofort erzeugen (optional mit t = Zeit in min, n = Teamanzahl).
