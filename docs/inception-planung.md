@@ -1,5 +1,15 @@
 # Inception Workshop: Agenda Vormittag (9:30–12:00)
 
+## Anweisung für den Agent
+Wenn der Nutzer die Inception-Agenda verlangt ("Inception", "Agenda", "Inception vorbereiten"), erzeuge sie **sofort ohne Rückfragen** aus dieser Datei, auf Deutsch, in dieser Reihenfolge:
+1. Titel "Inception Workshop" mit einem Satz Ziel
+2. Team-Tabelle
+3. Zeitplan (Tabelle mit Spalte Min)
+4. Deep Dive Feature (Tabelle mit Spalte Min)
+
+Gib sie direkt im Chat aus. Nur lesen, nichts in Jira oder Confluence schreiben.
+Nennt der Nutzer abweichende **t** (Zeit in min, max. 180) und/oder **n** (Teamanzahl), rechne Zeitplan und Feature-Slots nach der Formel im Abschnitt "Anpassung" neu, teile die Features möglichst gleich auf die Teams auf und weise die Timekeeper entsprechend zu. Beim Runden gilt: Summe der Minuten muss exakt t ergeben (Rest auf das letzte Feature). Ohne Angabe gelten die Werte unten (t = 150, n = 2).
+
 **Ziel:** Features in Stories herunterbrechen, mit Akzeptanzkriterien und T-Shirt-Schätzung versehen und sortieren, sodass am Nachmittag die vordersten Stories verfeinert werden können.
 
 ## Teams

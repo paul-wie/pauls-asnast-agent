@@ -26,3 +26,6 @@ Der Skill `kpi-report` liegt in `.github/skills/kpi-report/` (Details in dessen 
 .\.github\skills\kpi-report\kpi-calc.ps1 -Level sprint -Id 26/21
 .\.github\skills\kpi-report\kpi-calc.ps1 -Level pi -Id 2026.25
 ```
+
+## Inception-Agenda
+Wenn der Nutzer eine Inception-Agenda verlangt, erzeuge sie sofort nach den Anweisungen in `docs/inception-planung.md` (optional mit Parametern t = Zeit in min, n = Teamanzahl).
