@@ -8,7 +8,16 @@ Wenn der Nutzer die Inception-Agenda verlangt ("Inception", "Agenda", "Inception
 4. Deep Dive Feature (Tabelle mit Spalte Min)
 
 Gib sie direkt im Chat aus. Nur lesen, nichts in Jira oder Confluence schreiben.
-Nennt der Nutzer abweichende **t** (Zeit in min, max. 180) und/oder **n** (Teamanzahl), rechne Zeitplan und Feature-Slots nach der Formel im Abschnitt "Anpassung" neu, teile die Features möglichst gleich auf die Teams auf und weise die Timekeeper entsprechend zu. Beim Runden gilt: Summe der Minuten muss exakt t ergeben (Rest auf das letzte Feature). Ohne Angabe gelten die Werte unten (t = 150, n = 2).
+
+**Ohne Input (keine Parameter):** Gib das aktuelle Ergebnis aus dieser Datei unverändert aus (t = 150, n = 2).
+
+**Mit Änderung (t und/oder n genannt):** Berechne alles neu nach den Verhältnissen im Abschnitt "Anpassung", nicht durch Raten:
+- Nicht genannte Variable behält ihren Standardwert (t = 150, n = 2).
+- Verteile die Features möglichst gleichmäßig auf n Teams (Reihenfolge wie in der Team-Tabelle), nenne Teams Team A, B, C ...
+- Je Team ein Timekeeper (bisherige zuerst, sonst einer der Feature-Owner) und die Personen ohne Feature (Atanas, Happy) auf die Teams verteilen.
+- Zeitplan: Pause nach der Hälfte der Feature-Slots, Puffer am Ende, Uhrzeiten ab 9:30 fortlaufend.
+- Minuten müssen exakt t ergeben (Rundungsrest auf das letzte Feature bzw. den Puffer).
+- Weise auf Auffälligkeiten hin (z. B. t > 180, mehr Teams als Features, sehr kurze Slots unter 15 min).
 
 **Ziel:** Features in Stories herunterbrechen, mit Akzeptanzkriterien und T-Shirt-Schätzung versehen und sortieren, sodass am Nachmittag die vordersten Stories verfeinert werden können.
 
@@ -53,5 +62,10 @@ Fokus: Akzeptanzkriterien. Das Miro-Template wird nicht aktiv befüllt. Alles au
 3. Zeitplan
 4. Deep Dive in die Features
 
-## Anpassung
-Zeit **t** (in min, max. 180) und Teamanzahl **n** können für Anpassungen jederzeit neu angegeben werden. Daraus werden Zeitplan und Feature-Slots neu berechnet: Features pro Team k = ⌈F / n⌉ (F = Anzahl Features), Slot pro Feature = (t − 15) / k min, Aufteilung Stories 32 %, Akzeptanzkriterien 32 %, Schätzen 21 %, Sortieren 15 %. Pause (10 min) und Puffer (5 min) bleiben fix.
+## Anpassung (Verhältnisse)
+Variablen: **t** = Gesamtzeit in min (max. 180), **n** = Teamanzahl, **F** = Anzahl Features (aktuell 8).
+- Pause = t / 15 (ca. 7 %), Puffer = t / 30 (ca. 3 %). Bei t = 150 sind das 10 und 5 min.
+- Features pro Team: k = ⌈F / n⌉
+- Slot pro Feature = (t − Pause − Puffer) / k = 0,9 · t / k
+- Aufteilung im Slot: Stories 32 %, Akzeptanzkriterien 32 %, Schätzen 21 %, Sortieren 15 %.
+- Kontrolle bei Standard (t = 150, n = 2): k = 4, Slot 33,75 → 34 / 34 / 34 / 33 min, je Feature 11 / 11 / 7 / 5.
