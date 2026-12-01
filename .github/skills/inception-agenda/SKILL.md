@@ -24,17 +24,19 @@ Immer in dieser Reihenfolge ausgeben:
 - Nicht genannte Variable behaelt den Standardwert (t = 150, n = 2).
 - Features moeglichst gleichmaessig auf n Teams verteilen (Reihenfolge wie in der Team-Tabelle), Teams Team A, B, C ... nennen.
 - Je Team ein Timekeeper (bisherige zuerst, sonst ein Feature-Owner), Atanas und Happy auf die Teams verteilen.
-- Zeitplan: Pause nach der Haelfte der Feature-Slots, Puffer am Ende, Uhrzeiten ab 9:30 fortlaufend.
-- Minuten muessen exakt t ergeben (Rundungsrest auf das letzte Feature bzw. den Puffer).
+- Zeitplan je Team getrennt, Pause fuer alle Teams gleichzeitig, Puffer am Ende, Uhrzeiten ab 9:30 fortlaufend.
+- Minuten muessen je Team exakt t ergeben.
 - Auf Auffaelligkeiten hinweisen (t > 180, mehr Teams als Features, Slots unter 15 min).
 
 ## Anpassung (Verhaeltnisse)
-Variablen: **t** = Gesamtzeit in min (max. 180), **n** = Teamanzahl, **F** = Anzahl Features (aktuell 8).
-- Pause = t / 15 (ca. 7 %), Puffer = t / 30 (ca. 3 %). Bei t = 150: 10 und 5 min.
-- Features pro Team: k = ceil(F / n)
-- Slot pro Feature = (t - Pause - Puffer) / k = 0,9 * t / k
+Variablen: **t** = Gesamtzeit in min (max. 180), **n** = Teamanzahl, **F** = Anzahl Features (aktuell 9, davon 1 kurzes).
+- Pause = t / 15 (ca. 7 %), Mindestpuffer = 4 min. Bei t = 150: Pause 10 min.
+- Regulaere Features pro Team: k = ceil((F - 1) / n), das kurze Feature (ASDM-99) zaehlt mit Gewicht 16/30 (ca. 0,53).
+- Slot pro regulaerem Feature = (t - Pause - 4) / (k + 0,53), gerundet. Der Slot gilt fuer alle Teams, uebrige Zeit wird Puffer.
+- Kurzes Feature = ca. 53 % des Slots (16 min bei Slot 30).
 - Aufteilung im Slot: Stories 32 %, Akzeptanzkriterien 32 %, Schaetzen 21 %, Sortieren 15 %.
-- Kontrolle bei Standard: k = 4, Slot 33,75 -> 34 / 34 / 34 / 33 min, je Feature 11 / 11 / 7 / 5.
+- Pause liegt fuer alle Teams gleichzeitig nach der Haelfte der regulaeren Slots (bei Standard nach 2 Features).
+- Kontrolle bei Standard: k = 4, Slot 30 min (10 / 10 / 6 / 4), kurzes Feature 16 min (5 / 5 / 3 / 3), Team A Puffer 20 min, Team B Puffer 4 min.
 
 ## Standardergebnis (t = 150, n = 2)
 
@@ -45,32 +47,44 @@ Variablen: **t** = Gesamtzeit in min (max. 180), **n** = Teamanzahl, **F** = Anz
 |---|---|---|
 | Features | ASDM-85 Operations (Julian, Timekeeper) | ASDM-96 E3III & G3II (Dominik) |
 | | ASDM-97 SDE Findings (Yang) | ASDM-98 Hackathon (Luis) |
-| | ASDM-21 Multi-Region (Max Strantz) | ASDM-95 PASS (Micha, Timekeeper) |
-| | ASDM-91 DocumentDB (Bene) | ASDM-93 Security Findings (Philipp) |
-| | Atanas | Happy |
+| | ASDM-21 Multi-Region (Max Strantz) | ASDM-99 Technical Improvements (Luis, kurz: 16 min) |
+| | ASDM-91 DocumentDB (Bene) | ASDM-95 PASS (Micha, Timekeeper) |
+| | Atanas | ASDM-93 Security Findings (Philipp) |
+| | | Happy |
 
-Independent "Techn Improvement" (Luis) zählt nicht als Feature.
 Nicht dabei: ASDM-92 Agent Capability (Vlad, Vladimir), Adrian, Sebastian (krank).
 
-### Zeitplan (9:30–12:00)
+### Zeitplan Team A (9:30–12:00)
 | Zeit | Inhalt | Min |
 |---|---|---|
-| 9:30–10:04 | Feature 1 | 34 |
-| 10:04–10:38 | Feature 2 | 34 |
-| 10:38–10:48 | Pause | 10 |
-| 10:48–11:22 | Feature 3 | 34 |
-| 11:22–11:55 | Feature 4 | 33 |
-| 11:55–12:00 | Puffer | 5 |
+| 9:30–10:00 | ASDM-85 Operations | 30 |
+| 10:00–10:30 | ASDM-97 SDE Findings | 30 |
+| 10:30–10:40 | Pause | 10 |
+| 10:40–11:10 | ASDM-21 Multi-Region | 30 |
+| 11:10–11:40 | ASDM-91 DocumentDB | 30 |
+| 11:40–12:00 | Puffer | 20 |
+| **Summe** | | **150** |
+
+### Zeitplan Team B (9:30–12:00)
+| Zeit | Inhalt | Min |
+|---|---|---|
+| 9:30–10:00 | ASDM-96 E3III & G3II | 30 |
+| 10:00–10:30 | ASDM-98 Hackathon | 30 |
+| 10:30–10:40 | Pause | 10 |
+| 10:40–10:56 | ASDM-99 Technical Improvements | 16 |
+| 10:56–11:26 | ASDM-95 PASS | 30 |
+| 11:26–11:56 | ASDM-93 Security Findings | 30 |
+| 11:56–12:00 | Puffer | 4 |
 | **Summe** | | **150** |
 
 Nachmittag: Refinement der Stories, die ganz vorne liegen (kein Abschluss).
 
-### Deep Dive Feature (34 min)
-| # | Schritt | Min |
-|---|---|---|
-| 1 | Stories herunterbrechen | 11 |
-| 2 | Pro Story mind. 1 Akzeptanzkriterium | 11 |
-| 3 | Kleinste und größte Story in T-Shirt-Größe schätzen, übrige Stories ebenfalls nach T-Shirt-Größe | 7 |
-| 4 | Stories sortieren | 5 |
+### Deep Dive Feature (30 min, ASDM-99: 16 min)
+| # | Schritt | Min (30) | Min (16) |
+|---|---|---|---|
+| 1 | Stories herunterbrechen | 10 | 5 |
+| 2 | Pro Story mind. 1 Akzeptanzkriterium | 10 | 5 |
+| 3 | Kleinste und größte Story in T-Shirt-Größe schätzen, übrige Stories ebenfalls nach T-Shirt-Größe | 6 | 3 |
+| 4 | Stories sortieren | 4 | 3 |
 
 Fokus: Akzeptanzkriterien. Das Miro-Template wird nicht aktiv befüllt. Alles auf Deutsch.
